@@ -3,12 +3,13 @@ spring:
     name: ai-participant-service
 
   datasource:
-    url: jdbc:mysql://localhost:3306/ai_participant
+    url: jdbc:mysql://localhost:3306/ai_service
     username: root
     password:
     driver-class-name: com.mysql.cj.jdbc.Driver
 
   jpa:
+    database-platform: org.hibernate.dialect.MySQLDialect
     hibernate:
       ddl-auto: none
     open-in-view: false
@@ -42,4 +43,4 @@ eventuate:
           max.poll.records: 50
           enable.auto.commit: true
   database:
-    schema: ai_participant
+    schema: ai_service

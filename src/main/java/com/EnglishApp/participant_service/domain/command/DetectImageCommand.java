@@ -11,4 +11,7 @@ import lombok.NoArgsConstructor;
 public class DetectImageCommand implements Command {
     private Long userId;
     private String imageUrl;
+    private String imageBase64;
+    private String imageContentType;
+    private String imageFileName;
 }
