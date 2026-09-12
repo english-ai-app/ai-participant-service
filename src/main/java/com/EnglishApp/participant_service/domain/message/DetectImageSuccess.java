@@ -1,6 +1,6 @@
 package com.EnglishApp.participant_service.domain.message;
 
-import com.EnglishApp.participant_service.dto.DetectedLabelDTO;
+import com.EnglishApp.participant_service.domain.dto.DetectedLabelDTO;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;

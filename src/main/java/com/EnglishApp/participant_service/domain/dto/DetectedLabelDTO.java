@@ -1,4 +1,4 @@
-package com.EnglishApp.participant_service.dto;
+package com.EnglishApp.participant_service.domain.dto;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;

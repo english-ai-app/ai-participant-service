@@ -1,9 +1,11 @@
 package com.EnglishApp.participant_service.client;
 
-import com.EnglishApp.participant_service.dto.PythonDetectImageRequest;
-import com.EnglishApp.participant_service.dto.PythonDetectImageResponse;
+import com.EnglishApp.participant_service.domain.dto.PythonDetectImageRequest;
+import com.EnglishApp.participant_service.domain.dto.PythonDetectImageResponse;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.MediaType;
+import org.springframework.http.client.SimpleClientHttpRequestFactory;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
 
@@ -13,7 +15,10 @@ public class PythonAiClient {
     private final RestClient restClient;
 
     public PythonAiClient(RestClient.Builder restClientBuilder, @Value("${ai-service.base-url}") String baseUrl) {
-        this.restClient = restClientBuilder.baseUrl(baseUrl).build();
+        this.restClient = restClientBuilder
+                .baseUrl(baseUrl)
+                .requestFactory(new SimpleClientHttpRequestFactory())
+                .build();
     }
 
     public PythonDetectImageResponse detectImage(PythonDetectImageRequest request) {
@@ -24,6 +29,8 @@ public class PythonAiClient {
                 request.imageBase64() == null ? 0 : request.imageBase64().length());
         PythonDetectImageResponse response = restClient.post()
                 .uri("/detect-image")
+                .contentType(MediaType.APPLICATION_JSON)
+                .accept(MediaType.APPLICATION_JSON)
                 .body(request)
                 .retrieve()
                 .body(PythonDetectImageResponse.class);

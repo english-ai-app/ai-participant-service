@@ -1,4 +1,4 @@
-package com.EnglishApp.participant_service.dto;
+package com.EnglishApp.participant_service.domain.dto;
 
 public record PythonDetectImageRequest(
         String imageUrl,
